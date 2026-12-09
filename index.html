@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>raenia's portfolio</title> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="loading" id="loading">
+        <p>loading<span id="loading-dots">.</span></p>
+    </div>
+<div class="window">
+    <h3>𐔌՞ ܸ.ˬ.ܸ՞𐦯</h3>
+    <h1>coming soon<span id="dots">.</span></h1>
+    <br>
+    <h2>raenia's fall 2026 portfolio</h2>
+</div>
+
+<script>
+    const dots = document.getElementById("dots");
+    let count = 1;
+
+    setInterval(() => {
+        count = count >= 3 ? 1 : count + 1;
+        dots.textContent = ".".repeat(count);
+    }, 500);
+      const loadingDots = document.getElementById("loading-dots");
+        let loadingCount = 1;
+
+        setInterval(() => {
+            loadingCount = loadingCount >= 3 ? 1 : loadingCount + 1;
+            loadingDots.textContent = ".".repeat(loadingCount);
+        }, 500);
+
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("loading").classList.add("hidden");
+            }, 2000);
+        });
+</script>
+</body>
+</html>
