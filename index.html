@@ -49,7 +49,13 @@
             </ul>
             <section class="reflection-section" aria-labelledby="reflection-title">
                 <h3 id="reflection-title">reflection</h3>
-                <p></p>
+                <button class="reflection-toggle" type="button" aria-expanded="false" aria-controls="main-reflection-text">read more</button>
+                <div class="reflection-text" id="main-reflection-text" hidden>
+                    <p>My understanding of interaction has shifted from the beginning of the semester, when I thought of interaction as a way to make a web page more engaging by encouraging users to interact with certain elements. While working on the Get Ready With Me project, I had to consider how users would move between different selections like the makeup and outfit portion, and how their choices would impact the next screen that comes up. With other screens, I thought of interaction as an individual decision the user must make each time, but after receiving feedback on the final submission, I realized successful interactive web pages are the culmination of all interactive features that create a smooth experience for the user. I noticed that things need to be intuitive, features need to be pointed out, and certain shapes and colors can lead the user to intuitively recognize a potential interaction.</p>
+                    <p>I initially thought of creative direction as creating a consistent style that becomes the framework for a visual identity/brand. After working on the Time as Material project and the revision process, I realized creative direction involves a lot of establishing rules and decisions that must work cohesively to communicate a visual identity. Through this project, I had to consider how colors, gradients, glow effects, hover effects, and every other visual and interaction would create a calming and contemplative atmosphere. The consideration of smaller interactions and decisions is what made me realize how creative direction is much more than just cohesive visuals.</p>
+                    <p>Beforehand, I would associate the word systems with the backbone/underlying structure of the web page that allows it to function. Now, I understand it to be a cohesive whole of how different facets work together to create an experience for users in an effective and efficient manner. While revising the Time as Material project into a study site, I had to consider how multiple features could coexist on one page. Instead of treating each feature as an individual element, I had to think how it could work together to create a unified web page. To do this, I had to not only focus on the underlying code, but also the layout and hierarchy of different components. This helped me realize that systems are beyond the technical structure of a site, and involves the organization of multiple aspects such as information, function, and interaction.</p>
+                    <p>In the beginning of the course, I thought of digital composition to be similar to traditional print related graphic design that focuses on the arrangement of elements on a page. Developing the Copy Cat project allowed me to understand that there’s a layer of translating visual compositions into code through breaking down every little visual detail. I broke the painting down into shapes, colors, and layers to then understand how the proportions and positions worked together to create the painting. I found this project especially interesting when it came to digital composition since it does not include any text, and solely relies on solid shapes to convey a painting. This helped me gain a better understanding of digital composition.</p>
+                </div>
             </section>
         </div>
     </div>
@@ -209,6 +215,16 @@ projectDialog.querySelector(".project-dialog__close").addEventListener("click", 
 
 projectDialog.addEventListener("click", (event) => {
     if (event.target === projectDialog) projectDialog.close();
+});
+
+const mainReflectionToggle = document.querySelector(".reflection-toggle");
+const mainReflectionText = document.querySelector(".reflection-text");
+
+mainReflectionToggle.addEventListener("click", () => {
+    const isExpanded = mainReflectionToggle.getAttribute("aria-expanded") === "true";
+    mainReflectionText.hidden = isExpanded;
+    mainReflectionToggle.textContent = isExpanded ? "read more" : "read less";
+    mainReflectionToggle.setAttribute("aria-expanded", String(!isExpanded));
 });
 </script>
 </body>

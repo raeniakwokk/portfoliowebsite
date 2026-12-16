@@ -166,7 +166,8 @@ body{
     font-size: 12px;
     font-weight: normal;
 }
-.project-dialog__reflection-toggle {
+.project-dialog__reflection-toggle,
+.reflection-toggle {
     padding: 0;
     border: 0;
     background: transparent;
@@ -175,7 +176,8 @@ body{
     font-size: 11px;
     cursor: pointer;
 }
-.project-dialog__reflection-toggle:hover {
+.project-dialog__reflection-toggle:hover,
+.reflection-toggle:hover {
     color: #b4b7ed;
 }
 .project-dialog__reflection-text {
@@ -243,10 +245,12 @@ body{
     gap: 15px;
 }
 .left-box {
+    align-self: start;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: left;
+    min-height: 500px;
     background-color: #f1f1f1;
     padding: 40px;
 }
@@ -286,6 +290,7 @@ body{
     font-weight: normal;
 }
 .reflection-section p {
+    margin-top: 12px;
     color: #808080;
     font-size: 11px;
     line-height: 1.6;
@@ -327,6 +332,20 @@ pre{
     margin-bottom: 20px;
 }
 @media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+    }
+    .container {
+        width: 90%;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        margin: 64px auto 24px;
+    }
+    .left-box {
+        align-self: stretch;
+        min-height: 0;
+        padding: 24px;
+    }
     .project-dialog__content {
         grid-template-columns: 1fr;
         gap: 20px;
