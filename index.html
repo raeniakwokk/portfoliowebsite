@@ -6,37 +6,210 @@
     <link rel="stylesheet" href="main.css">
 </head>
 <body>
-    <div class="loading" id="loading">
-        <p>loading<span id="loading-dots">.</span></p>
+<pre class="site-title">⟡ raenia kwok karthigasu</pre>
+<div class="custom-cursor" aria-hidden="true"></div>
+    <div class="container">
+        <div class="left-box">
+            <pre class="corner-art" aria-hidden="true">      ⊹  ₊
+      __  ⟡<br>   ⊂⊂ • )<br>    /   |<br>   ⊂____u</pre>
+            <h1>raenia's portfolio</h1>
+            <h2>core 1: interaction lab ~ fall 2026</h2>
+        </div>
+        <div class="right-box">
+            <ul class="project-list">
+                <li data-image="./project 1.png" data-url="https://raeniakwokk.github.io/whats-in-my-bag/" data-description="a collection of objects found in my everyday bag, presented in the form of a receipt. learn more about who i am through the essentials in my bag!">
+                    <span>01</span>
+                    <a href="#">project 1: what's in my bag</a>
+                </li>
+                <hr>
+                <li data-image="./project 2.png" data-url="https://www.figma.com/proto/ADi5iAwMDAlxHonQftDLnU/GRWM---Rae?node-id=55-337&amp;p=f&amp;t=EM3gvWnMJgBf4X9q-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=55%3A337" data-description="a digital prototype of a 'get ready with me' interactive experience, where you can follow along with me to get ready for a wave to earth concert at radio city music hall.">
+                    <span>02</span>
+                    <a href="#">project 2: get ready with me</a>
+                </li>
+                <hr>
+                <li data-image="./project 3.png" data-url="https://raeniakwokk.github.io/interactive-tour-poster/" data-description="a digital poster that promotes a hypothetical asia tour for the artist chska, where you can interact with the poster to learn more about the tour dates and locations.">
+                    <span>03</span>
+                    <a href="#">project 3: interactive poster</a>
+                </li>
+                <hr>
+                <li data-image="./project 4.png" data-url="https://raeniakwokk.github.io/copycat/" data-description="a digital recreation of a painting by the artist, ob, who had paintings displayed at the perrotin gallery in new york city. this project is a study of css properties to understand visual relationships.">
+                    <span>04</span>
+                    <a href="#">project 4: copy cat</a>
+                </li>
+                <hr>
+                <li data-image="./project 5.png" data-url="https://raeniakwokk.github.io/time-as-material/" data-description="an abstracted form of time-telling based off a set of rules that dictates what changes and what doesn't. a space-themed clock that can be used as a screensaver.">
+                    <span>05</span>
+                    <a href="#">project 5: time as material</a>
+                </li>
+                <hr>
+                <li data-image="./project 6.png" data-url="https://raeniakwokk.github.io/studyspace/" data-description="a revised version of project 5: time as material, where the abstraced clock is now a productive study space to promote productivity and focus." data-reflection>
+                    <span>06</span>
+                    <a href="#">project 6: revision</a>
+                </li>
+            </ul>
+            <section class="reflection-section" aria-labelledby="reflection-title">
+                <h3 id="reflection-title">reflection</h3>
+                <p></p>
+            </section>
+        </div>
     </div>
-<div class="window">
-    <h3>𐔌՞ ܸ.ˬ.ܸ՞𐦯</h3>
-    <h1>coming soon<span id="dots">.</span></h1>
-    <br>
-    <h2>raenia's fall 2026 portfolio</h2>
-</div>
-
+    <dialog class="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="project-dialog__panel">
+            <div class="project-dialog__tab">
+                <span class="project-dialog__number"></span>
+                <button class="project-dialog__close" type="button" aria-label="Close project">×</button>
+            </div>
+            <div class="project-dialog__content">
+                <img class="project-dialog__image" alt="">
+                <div class="project-dialog__details">
+                    <a class="project-dialog__link" target="_blank" rel="noopener noreferrer">link to project ↗</a>
+                    <h2 id="project-dialog-title"></h2>
+                    <p class="project-dialog__description">Project description coming soon.</p>
+                    <section class="project-dialog__reflection" aria-labelledby="project-dialog-reflection-title" hidden>
+                        <h3 id="project-dialog-reflection-title">reflection</h3>
+                        <button class="project-dialog__reflection-toggle" type="button" aria-expanded="false" aria-controls="project-dialog-reflection-text">read more</button>
+                        <p class="project-dialog__reflection-text" id="project-dialog-reflection-text" hidden>With revising my Time as Material project, I intended to turn what was a simple screensaver background into something functional for users. With a calming and minimalistic approach to the time project, I thought creating a study website would be a suitable way to push the interactivity and design. The most significant change would be making use of the negative space around the solar system to create a study space that features a to-do list, a focus timer (based off the pomodoro study technique), and three various music genres/soundscapes to improve (hopefully) improve focus based on the users needs and preferences. An issue I could not solve while improving this project was the glow of the center star. Although it seemed like a simple thing to code, I struggled a lot with making the glow consistently bright while increasing in size across the screen. I did initially want it to be a little absurd by having the glow cover the entire screen if the user spent a very long time on the web page, but the glow would dissipate and its opacity would decrease.</p>
+                    </section>
+                </div>
+            </div>
+            <span class="project-dialog__corners" aria-hidden="true"></span>
+        </div>
+    </dialog>
 <script>
-    const dots = document.getElementById("dots");
-    let count = 1;
+    const customCursor = document.querySelector(".custom-cursor");
+const previewHeight = 156;
+const previewBorderWidth = 1;
+    let cursorX = null;
+    let cursorY = null;
+    let targetCursorX = 0;
+    let targetCursorY = 0;
+    let cursorAnimationFrame = null;
 
-    setInterval(() => {
-        count = count >= 3 ? 1 : count + 1;
-        dots.textContent = ".".repeat(count);
-    }, 500);
-      const loadingDots = document.getElementById("loading-dots");
-        let loadingCount = 1;
+    function animateCustomCursor() {
+        cursorX += (targetCursorX - cursorX) * 0.35;
+        cursorY += (targetCursorY - cursorY) * 0.35;
+        customCursor.style.left = `${cursorX}px`;
+        customCursor.style.top = `${cursorY}px`;
 
-        setInterval(() => {
-            loadingCount = loadingCount >= 3 ? 1 : loadingCount + 1;
-            loadingDots.textContent = ".".repeat(loadingCount);
-        }, 500);
+        if (Math.abs(targetCursorX - cursorX) > 0.1 || Math.abs(targetCursorY - cursorY) > 0.1) {
+            cursorAnimationFrame = requestAnimationFrame(animateCustomCursor);
+        } else {
+            cursorX = targetCursorX;
+            cursorY = targetCursorY;
+            customCursor.style.left = `${cursorX}px`;
+            customCursor.style.top = `${cursorY}px`;
+            cursorAnimationFrame = null;
+        }
+    }
 
-        window.addEventListener("load", () => {
-            setTimeout(() => {
-                document.getElementById("loading").classList.add("hidden");
-            }, 2000);
-        });
+document.addEventListener("pointermove", (event) => {
+        targetCursorX = event.clientX;
+        targetCursorY = event.clientY;
+        if (cursorX === null || customCursor.style.opacity === "0") {
+            cursorX = targetCursorX;
+            cursorY = targetCursorY;
+            customCursor.style.left = `${cursorX}px`;
+            customCursor.style.top = `${cursorY}px`;
+        }
+    customCursor.style.opacity = "1";
+        if (cursorAnimationFrame === null) {
+            cursorAnimationFrame = requestAnimationFrame(animateCustomCursor);
+        }
+});
+document.documentElement.addEventListener("pointerleave", () => {
+    customCursor.style.opacity = "0";
+});
+
+const projectList = document.querySelector(".project-list");
+let activeProject = null;
+let hasPreviewImage = false;
+
+projectList.addEventListener("pointerover", (event) => {
+    const project = event.target.closest("li[data-image]");
+    if (!project || project === activeProject) return;
+
+    activeProject = project;
+    const projectLink = project.querySelector("a");
+    const imageUrl = project.dataset.image;
+    customCursor.classList.add("is-preview");
+    customCursor.dataset.label = projectLink.textContent;
+    if (!hasPreviewImage) customCursor.classList.add("is-placeholder");
+    customCursor.style.width = "120px";
+    customCursor.style.height = `${previewHeight}px`;
+    customCursor.dataset.previewImage = imageUrl;
+
+    const previewImage = new Image();
+    previewImage.onload = () => {
+        if (customCursor.dataset.previewImage !== imageUrl) return;
+        const imageHeight = previewHeight - previewBorderWidth * 2;
+        const imageWidth = imageHeight * previewImage.naturalWidth / previewImage.naturalHeight;
+        customCursor.style.width = `${imageWidth + previewBorderWidth * 2}px`;
+        customCursor.style.backgroundImage = `url("${imageUrl}")`;
+        customCursor.classList.remove("is-placeholder");
+        hasPreviewImage = true;
+    };
+    previewImage.onerror = () => {
+        if (customCursor.dataset.previewImage !== imageUrl) return;
+        console.warn(`Could not load project preview: ${imageUrl}`);
+    };
+    previewImage.src = imageUrl;
+});
+
+projectList.addEventListener("pointerleave", () => {
+    activeProject = null;
+    hasPreviewImage = false;
+    customCursor.classList.remove("is-preview", "is-placeholder");
+    customCursor.style.backgroundImage = "";
+    customCursor.style.width = "";
+    customCursor.style.height = "";
+    delete customCursor.dataset.label;
+    delete customCursor.dataset.previewImage;
+});
+
+const projectDialog = document.querySelector(".project-dialog");
+const projectDialogNumber = projectDialog.querySelector(".project-dialog__number");
+const projectDialogTitle = projectDialog.querySelector("#project-dialog-title");
+const projectDialogImage = projectDialog.querySelector(".project-dialog__image");
+const projectDialogLink = projectDialog.querySelector(".project-dialog__link");
+const projectDialogDescription = projectDialog.querySelector(".project-dialog__description");
+const projectDialogReflection = projectDialog.querySelector(".project-dialog__reflection");
+const projectDialogReflectionToggle = projectDialog.querySelector(".project-dialog__reflection-toggle");
+const projectDialogReflectionText = projectDialog.querySelector(".project-dialog__reflection-text");
+
+projectList.addEventListener("click", (event) => {
+    const project = event.target.closest("li[data-image]");
+    if (!project) return;
+
+    event.preventDefault();
+    const projectLink = project.querySelector("a");
+    const title = projectLink.textContent.trim();
+    projectDialogNumber.textContent = `[${project.querySelector("span").textContent}]`;
+    projectDialogTitle.textContent = title;
+    projectDialogImage.src = project.dataset.image;
+    projectDialogImage.alt = title;
+    projectDialogLink.href = project.dataset.url;
+    projectDialogDescription.textContent = project.dataset.description;
+    projectDialogReflection.hidden = !project.hasAttribute("data-reflection");
+    projectDialogReflectionText.hidden = true;
+    projectDialogReflectionToggle.textContent = "read more";
+    projectDialogReflectionToggle.setAttribute("aria-expanded", "false");
+    projectDialog.showModal();
+});
+
+projectDialogReflectionToggle.addEventListener("click", () => {
+    const isExpanded = projectDialogReflectionToggle.getAttribute("aria-expanded") === "true";
+    projectDialogReflectionText.hidden = isExpanded;
+    projectDialogReflectionToggle.textContent = isExpanded ? "read more" : "read less";
+    projectDialogReflectionToggle.setAttribute("aria-expanded", String(!isExpanded));
+});
+
+projectDialog.querySelector(".project-dialog__close").addEventListener("click", () => {
+    projectDialog.close();
+});
+
+projectDialog.addEventListener("click", (event) => {
+    if (event.target === projectDialog) projectDialog.close();
+});
 </script>
 </body>
 </html>
